@@ -15,7 +15,10 @@ type Reference struct {
 	number    uint32
 }
 
-// NewReference constructs a safe identity from trusted catalog metadata.
+// NewReference constructs an identity from trusted catalog metadata.
+// Namespace, component and commandID require 1-256 ASCII bytes: an alphanumeric
+// first byte followed by alphanumeric bytes, underscores, periods or hyphens.
+// Number must be positive.
 func NewReference(namespace, component, commandID string, number uint32) (Reference, error) {
 	ref := Reference{namespace: namespace, component: component, commandID: commandID, number: number}
 	if err := ref.Validate(); err != nil {
@@ -72,7 +75,8 @@ type Plan struct {
 	sites     []Site
 }
 
-// NewPlan requires unique safe roles, unique positive numbers and an outer site.
+// NewPlan requires unique roles, unique positive numbers and an outer site.
+// Namespace, component, commandID and roles use NewReference's token grammar.
 func NewPlan(namespace, component, commandID string, sites []Site) (Plan, error) {
 	if _, err := NewReference(namespace, component, commandID, 1); err != nil {
 		return Plan{}, err

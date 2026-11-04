@@ -188,7 +188,7 @@ func annotationSeparator(source string, position int) string {
 
 // Annotation recognizes the legacy unnumbered prefix for source recovery only.
 // Numbered execution uses ParseReference and Reference.Annotate.
-// not marker-like SQL literals or comments elsewhere. The returned body keeps
+// It examines only a source prefix. The returned body keeps
 // the exact canonical/catalog source bytes separate from executable annotation.
 func Annotation(namespace, statement string) (component, commandID, body string, ok bool) {
 	if !annotationToken(namespace) {
