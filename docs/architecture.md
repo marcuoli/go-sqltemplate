@@ -1,7 +1,5 @@
 # Architecture
 
-The root package owns the public library API. Tests are co-located and examples use external test packages to exercise the public surface as consumers do. There are no dependencies on application internals, database clients, environment inventories or product-specific configuration.
+Implementation and focused tests live in responsibility directories. Root aliases preserve the published v0.1.0 source API; they do not retain a second implementation. New examples and consumers import functional packages. Shared libraries own mechanisms; caller policy and product presentation stay outside them.
 
-Preserve public contracts and typed error identity across module releases. Implementation details remain unexported. Keep formatting or filesystem policy documented at its API boundary; callers own application workflow, business rules, localization and final presentation choices.
-
-Build and validation scripts are development tooling. They select external output/cache/scratch locations and do not run from the library at runtime. Source provenance and publication evidence are retained privately outside the module.
+Use cmd/<tool> only for an actual command, examples/<purpose> for runnable consumers, and internal/<purpose> for private helpers. Avoid empty directories and one-package-per-function splits. Follow CONTRIBUTING.md for useful public contracts and comments.

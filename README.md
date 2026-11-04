@@ -3,10 +3,10 @@
 Reviewed SQL fragment substitution, immutable command references and caller-namespaced execution annotations for Go.
 
 ```sh
-go get github.com/marcuoli/go-sqltemplate@v0.1.0
+go get github.com/marcuoli/go-sqltemplate@v0.1.1
 ```
 
-Requires Go 1.27.3. Package: sqltemplate. License: [UPL 1.0](LICENSE).
+Requires Go 1.27.3. Functional packages: render and reference. License: [UPL 1.0](LICENSE).
 
 Render accepts a struct whose substituted fields are nonempty Fragment values. Templates permit direct named field substitutions; control flow and nested template logic are rejected. Fragments are trusted, reviewed SQL structure. Bind runtime values through the database driver. This package neither parses arbitrary SQL nor proves that a statement is safe or read-only.
 
@@ -16,4 +16,9 @@ ParseReference, AnnotationPosition and legacy Annotation receive the namespace e
 
 The zero Reference cannot be serialized or annotated. References and constructed plans can be shared for concurrent read-only use; Sites returns a copy. The package executes no database operations and stores no credentials.
 
-See the runnable [generic example](example_test.go), [comment conventions](CONTRIBUTING.md), [change workflow](docs/code-management.md) and [public-copy setup](docs/mirroring.md).
+See the runnable [generic example](examples/query/main.go), [comment conventions](CONTRIBUTING.md), [change workflow](docs/code-management.md) and [public-copy setup](docs/mirroring.md).
+## Directory layout
+
+Implementation and focused tests live in render, reference responsibility directories. Runnable consumers live in examples/<purpose>. Existing root imports remain available as thin compatibility aliases for the published v0.1.0 API. New code imports the functional packages.
+
+Functional imports: github.com/marcuoli/go-sqltemplate/render and /reference. Run go run ./examples/query.

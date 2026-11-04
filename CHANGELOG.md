@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- PR #3: Organize implementation and tests into render and reference packages and preserve published root APIs through thin aliases.
+- Add functional-package examples and directory-based contribution guidance; preserve behavior and typed errors.
+
 ## 0.1.0
 
 - PR #2: Introduce reviewed SQL fragment rendering, namespaced references and annotation contracts with compatibility tests and a runnable example.

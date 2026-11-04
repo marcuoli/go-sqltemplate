@@ -1,6 +1,6 @@
 # Repository guidance
 
-This repository is a reusable Go library. Keep public APIs at the module root and private implementation internal only when necessary. Preserve typed errors, compatibility and documented platform behavior.
+This repository is a reusable Go library. Organize implementation and tests in cohesive responsibility directories. Keep only thin compatibility aliases at the root for already-published APIs; new consumers use the functional package imports. Keep private implementation internal only when necessary. Preserve typed errors, compatibility and documented platform behavior.
 
 ## Development and comments
 

@@ -1,6 +1,6 @@
-// Package sqltemplate renders catalog-owned SQL from reviewed named fragments.
+// Package render renders catalog-owned SQL from reviewed named fragments.
 // It is not a query builder: values belong in binds, and catalogs own all SQL.
-package sqltemplate
+package render
 
 import (
 	"bytes"
