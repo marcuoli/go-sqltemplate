@@ -106,7 +106,7 @@ func ParseReference(namespace, statement string) (reference Reference, body stri
 // AnnotationPosition only examines the opening command and its hint;
 // it never searches literals or inner queries for a convenient keyword.
 // Namespace must use the same validated token contract as NewReference.
-// Oracle's nested-statement adapter reuses this same insertion boundary.
+// Nested-statement adapters can reuse this insertion boundary.
 func AnnotationPosition(namespace, source string) (int, error) {
 	if !annotationToken(namespace) {
 		return 0, errors.New("invalid SQL annotation namespace")

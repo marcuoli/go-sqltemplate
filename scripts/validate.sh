@@ -16,7 +16,9 @@ mkdir -p "$TMPDIR" "$GOTMPDIR" "$GOCACHE" "$GOMODCACHE" "$output"
 export GOWORK=off GOFLAGS=-mod=readonly GOTOOLCHAIN=go1.27.3 CGO_ENABLED=0
 unset GOOS GOARCH
 [[ "$(go env GOVERSION)" == go1.27.3 ]]
-[[ -z "$(gofmt -l .)" ]]
+go_root="$(go env GOROOT)"
+format_output="$("$go_root/bin/gofmt" -l .)"
+if [[ -n "$format_output" ]]; then printf 'Formatting required:\n%s\n' "$format_output" >&2; exit 1; fi
 go test -count=1 ./...
 go vet ./...
 go mod verify
