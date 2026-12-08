@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Retire the superseded Gitea GitHub mirror workflow. Public mirrors use the authenticated local sync helper.
+
 ## 0.1.1
 
 - PR #3: Organize implementation and tests into render and reference packages and preserve published root APIs through thin aliases.
