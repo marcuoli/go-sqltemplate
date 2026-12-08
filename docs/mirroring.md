@@ -1,9 +1,40 @@
-# Source and public copy
+# Source and public mirror
 
-The configured Gitea repository owns implementation history. GitHub is a public distribution copy. Both must contain the same reviewed branch and immutable tag identities. Submit implementation changes on the source forge; do not introduce independent commits on the public copy.
+Gitea owns implementation history. The GitHub repository is the public
+distribution copy. Review the full Gitea main commit and its ancestry for
+public distribution before syncing it. Keep private source and releases on
+Gitea. If private-only commits are ahead of GitHub main, stop the standard
+sync and preserve the approved public history.
 
-The source Actions workflow copies explicit branches and tags with a dedicated GitHub repository deploy key. Configure its private key as GH_MIRROR_SSH_KEY and, when the runner requires an additional trusted source CA, configure SOURCE_CA_PEM. Credentials are never committed. The SSH host key is pinned to the published GitHub key and strict host checking remains enabled.
+## Sync from Windows
 
-Copying is additive: no force update and no deletion. Existing different tags or divergent branches fail the atomic push. Resolve conflicts deliberately after inspecting both histories; never move a published tag to clear a failed copy. Release pages are created separately on each forge.
+Use PowerShell 7.2 or later from the shared development tooling checkout.
+The helper reads the source over HTTPS using local Git authentication and
+pushes to GitHub over HTTPS using the existing GitHub CLI login. That
+GitHub account needs write access to the existing public repository.
+Keep both shared Gitea Actions runners disabled.
 
-Verify Actions success, matching refs and fresh module consumption before declaring a release delivered. Local validation alone does not prove publication.
+After the change is merged and the permanent source checkout is
+synchronized, replace the placeholder with the full reviewed Gitea main
+commit. The first command previews the refs. Inspect the preview before
+applying the same selection.
+
+~~~powershell
+$tool = (Resolve-Path '.\powershell\Sync-PublicGitHubMirror.ps1').Path
+$reviewedMain = '<full reviewed Gitea main SHA>'
+& $tool -Repository go-sqltemplate -MainCommit $reviewedMain
+& $tool -Repository go-sqltemplate -MainCommit $reviewedMain -Apply
+~~~
+
+For a public release, add `-Tag` with the explicitly approved tag name to
+both commands. The helper copies main and only the supplied tags. It
+checks the configured public destination, verifies ancestry and uses an
+ordinary atomic push. If a branch cannot fast-forward or an existing tag
+has a different identity, reconcile the histories before retrying.
+Preserve published tags. Publish release pages and assets separately
+through the approved release workflow.
+
+Verify the public main SHA and selected tag object IDs against the reviewed
+source refs, then check GitHub Actions on the published commit. For a
+library release, verify that a fresh consumer can download the published
+module.
