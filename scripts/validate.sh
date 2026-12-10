@@ -29,7 +29,7 @@ go version -m "$output/go-sqltemplate.test" > "$output/build-metadata.txt"
 go env -json GOVERSION GOOS GOARCH GOFLAGS CGO_ENABLED GOWORK > "$output/build-settings.json"
 go list -m -json all > "$output/modules.json"
 if $scan; then
-  go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
-  go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 -mode=binary "$output/go-sqltemplate.test"
+  go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+  go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 -mode=binary "$output/go-sqltemplate.test"
 fi
 printf 'Validation passed. Evidence: %s\n' "$output"
