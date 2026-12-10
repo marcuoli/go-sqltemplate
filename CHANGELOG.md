@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.1.2
+
+- Build and validate with Go 1.27.5 and govulncheck v1.10.0.
+
 - Document previewing, applying, and verifying public mirror updates through the local HTTPS helper.
 
 - Retire the superseded Gitea GitHub mirror workflow. Public mirrors use the authenticated local sync helper.

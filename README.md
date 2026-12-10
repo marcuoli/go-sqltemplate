@@ -3,10 +3,12 @@
 Reviewed SQL fragment substitution, immutable command references and caller-namespaced execution annotations for Go.
 
 ```sh
-go get github.com/marcuoli/go-sqltemplate@v0.1.1
+go get github.com/marcuoli/go-sqltemplate@v0.1.2
 ```
 
-Requires Go 1.27.3. Functional packages: render and reference. License: [UPL 1.0](LICENSE).
+The published module and release builds require Go 1.27.5. Unchanged source passed Windows tests, vet, and build with Go 1.22.0 and an isolated manifest. Integer range requires Go 1.22. The Go 1.21.13 compatibility probe failed.
+
+Functional packages: render and reference. License: [UPL 1.0](LICENSE).
 
 Render accepts a struct whose substituted fields are nonempty Fragment values. Templates permit direct named field substitutions; control flow and nested template logic are rejected. Fragments are trusted, reviewed SQL structure. Bind runtime values through the database driver. This package neither parses arbitrary SQL nor proves that a statement is safe or read-only.
 

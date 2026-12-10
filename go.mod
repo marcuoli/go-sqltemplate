@@ -1,3 +1,3 @@
 module github.com/marcuoli/go-sqltemplate
 
-go 1.27.3
+go 1.27.5
